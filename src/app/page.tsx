@@ -8,6 +8,28 @@ import LogoReveal from "@/components/LogoReveal";
 import LightRays from "@/components/LightRays";
 import SplitFlapText from "@/components/SplitFlapText";
 import ContactCta from "@/components/ContactCta";
+import SpecularButton from "@/components/SpecularButton";
+
+/* Same treatment as the contact button below, so the hero reads as one
+   system — this one just sits higher and carries the primary action. */
+const TICKETS_CTA_LOOK = {
+  className: "auditions-cta tickets-cta",
+  size: "lg" as const,
+  radius: 18,
+  tint: "#ffffff",
+  tintOpacity: 0.04,
+  textColor: "#f5f5f5",
+  lineColor: "#ffffff",
+  baseColor: "#525252",
+  intensity: 1,
+  idleIntensity: 0.35,
+  shineSize: 10,
+  shineFade: 34,
+  thickness: 1.2,
+  glow: 1,
+};
+
+const TICKETS_URL = "https://events.humanitix.com/jesus-christ-superstar-easter";
 
 export default function Home() {
   return (
@@ -64,6 +86,16 @@ export default function Home() {
             padTo={11}
             intro
           />
+          <SpecularButton
+            {...TICKETS_CTA_LOOK}
+            href={TICKETS_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            followMouse
+            proximity={250}
+          >
+            Buy Tickets
+          </SpecularButton>
           <p className="venue">
             <span>Futures Event Centre &middot; Paradise</span>
             <span>Adelaide, South Australia</span>
