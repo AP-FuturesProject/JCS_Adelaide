@@ -3,7 +3,8 @@
 import Script from "next/script";
 
 /* Unlisted Vimeo uploads need their privacy hash (h=...) on the player URL or
-   the embed is rejected, so each entry keeps its own. */
+   the embed is rejected, so each entry keeps its own. The cast announcement
+   lives in its own band below the hero — see CastAnnouncement. */
 const VIDEOS = [
   {
     key: "teaser",
@@ -13,14 +14,6 @@ const VIDEOS = [
     src:
       "https://player.vimeo.com/video/1216863451?h=6a6f991598&badge=0&autopause=0" +
       "&player_id=0&app_id=58479&autoplay=1&muted=1&playsinline=1&loop=1",
-  },
-  {
-    key: "second",
-    title: "Jesus Christ Superstar Adelaide",
-    /* Press-to-play with sound: autoplay here would fight the teaser above. */
-    src:
-      "https://player.vimeo.com/video/1247464252?h=01d2f85e5d&badge=0&autopause=0" +
-      "&player_id=0&app_id=58479&playsinline=1",
   },
 ];
 

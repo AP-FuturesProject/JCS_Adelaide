@@ -6,6 +6,10 @@
   --c-ground: #080705;
   --c-text: #f0ebe1;
   --c-gold: #c9a84c;
+  /* The JCS title gold, pulled up to band strength so it holds its own
+     between the black hero above and the red team band below. */
+  --c-jcs-yellow: #e8b33a;
+  --c-jcs-ink: #1a1208;
   --c-gold-muted: rgba(201, 168, 76, 0.45);
   --c-rule: rgba(201, 168, 76, 0.3);
 }
@@ -250,6 +254,63 @@ body {
   left: 0;
   width: 100%;
   height: 100%;
+}
+
+/* ─── Cast announcement ───────────────────────────────────── */
+
+/* Its own band rather than part of the hero: gold ground, ink type, and the
+   same drifting grain as the team band so the two read as a pair. */
+.cast-section {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: var(--c-jcs-yellow);
+  padding: clamp(2.5rem, 7vw, 4.5rem) 1rem;
+}
+
+@media (min-width: 640px) {
+  .cast-section {
+    padding-left: 2rem;
+    padding-right: 2rem;
+  }
+}
+
+.cast-section::before {
+  content: '';
+  position: absolute;
+  inset: -25%;
+  z-index: 0;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.5 0 0 0 0 0.5 0 0 0 0 0.5 0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 160px 160px;
+  opacity: 0.2;
+  mix-blend-mode: overlay;
+  animation: team-grain 0.7s steps(5) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cast-section::before { animation: none; }
+}
+
+/* Above the grain layer. */
+.cast-section__inner {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* The video carries its own frame here, since there is no dark ground to sit
+   against and the player's letterbox would otherwise float on the gold. */
+.cast-section .video-wrap {
+  overflow: hidden;
+  border-radius: 10px;
+  /* Dark behind the player so the frame reads while it loads, and so the
+     video's own letterbox doesn't float on the gold. */
+  background: #0a0908;
+  box-shadow: 0 24px 60px -28px rgba(26, 18, 8, 0.65);
 }
 
 /* ─── Instagram feed ──────────────────────────────────────── */
@@ -1562,6 +1623,24 @@ body {
 
 .contact-cta .specular-button.auditions-cta {
   margin-top: clamp(0.9rem, 2.5vw, 1.25rem);
+}
+
+/* Lower profile for the gold band: the line is let out to its full width so it
+   sits on one line wherever there is room, and the button steps down with it.
+   Ink type, since the cream here would wash out. */
+.contact-cta--compact .contact-cta__eyebrow {
+  margin-top: clamp(1.1rem, 3vw, 1.6rem);
+  max-width: none;
+  color: rgba(26, 18, 8, 0.78);
+  text-shadow: none;
+}
+
+.contact-cta--compact .specular-button.auditions-cta {
+  margin-top: clamp(0.6rem, 1.6vw, 0.85rem);
+  padding: 11px 24px;
+  font-size: clamp(0.68rem, 1.9vw, 0.78rem);
+  letter-spacing: 0.16em;
+  box-shadow: none;
 }
 
 .contact-modal {

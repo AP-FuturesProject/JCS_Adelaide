@@ -28,9 +28,33 @@ const CTA_LOOK = {
   glow: 1,
 };
 
+/* The compact variant sits on the gold cast-announcement band, so the rim and
+   label go to ink — a white specular edge disappears against light gold. */
+const CTA_LOOK_INK = {
+  className: "auditions-cta",
+  size: "sm" as const,
+  radius: 14,
+  tint: "#1a1208",
+  tintOpacity: 0.05,
+  textColor: "#1a1208",
+  lineColor: "#241a09",
+  baseColor: "#8a6a21",
+  intensity: 1,
+  idleIntensity: 0.45,
+  shineSize: 10,
+  shineFade: 34,
+  thickness: 1.1,
+  glow: 0.8,
+};
+
 type Status = "idle" | "sending" | "sent" | "error";
 
-export default function ContactCta() {
+type ContactCtaProps = {
+  /* "compact": one-line eyebrow and a smaller ink button, for the gold band. */
+  variant?: "default" | "compact";
+};
+
+export default function ContactCta({ variant = "default" }: ContactCtaProps) {
   const [open, setOpen] = useState(false);
   const [status, setStatus] = useState<Status>("idle");
   const dialogRef = useRef<HTMLDivElement | null>(null);
@@ -111,14 +135,16 @@ export default function ContactCta() {
     }
   };
 
+  const compact = variant === "compact";
+
   return (
-    <div className="contact-cta">
+    <div className={`contact-cta${compact ? " contact-cta--compact" : ""}`}>
       <p className="contact-cta__eyebrow">
         Want to be involved backstage or help bring the show to life?
       </p>
 
       <SpecularButton
-        {...CTA_LOOK}
+        {...(compact ? CTA_LOOK_INK : CTA_LOOK)}
         followMouse
         proximity={250}
         onClick={() => {

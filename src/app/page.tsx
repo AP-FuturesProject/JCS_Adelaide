@@ -7,7 +7,7 @@ import CurvedLoop from "@/components/CurvedLoop";
 import LogoReveal from "@/components/LogoReveal";
 import LightRays from "@/components/LightRays";
 import SplitFlapText from "@/components/SplitFlapText";
-import ContactCta from "@/components/ContactCta";
+import CastAnnouncement from "@/components/CastAnnouncement";
 import SpecularButton from "@/components/SpecularButton";
 
 /* Same treatment as the contact button below, so the hero reads as one
@@ -101,9 +101,9 @@ export default function Home() {
             <span>Adelaide, South Australia</span>
           </p>
           <VideoSection />
-          <ContactCta />
         </div>
       </main>
+      <CastAnnouncement />
       <MeetTheTeam />
       <div className="phenomenon-strip">
         <CurvedLoop
