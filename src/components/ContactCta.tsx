@@ -140,7 +140,7 @@ export default function ContactCta({ variant = "default" }: ContactCtaProps) {
   return (
     <div className={`contact-cta${compact ? " contact-cta--compact" : ""}`}>
       <p className="contact-cta__eyebrow">
-        Want to be involved backstage or help bring the show to life?
+        Want to be involved in bringing the show to life?
       </p>
 
       <SpecularButton
