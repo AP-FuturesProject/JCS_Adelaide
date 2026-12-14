@@ -1625,18 +1625,26 @@ body {
   margin-top: clamp(0.9rem, 2.5vw, 1.25rem);
 }
 
-/* Lower profile for the gold band: the line is let out to its full width so it
-   sits on one line wherever there is room, and the button steps down with it.
-   Ink type, since the cream here would wash out. */
-.contact-cta--compact .contact-cta__eyebrow {
+/* Lower profile for the gold band: line and button share one row, so the whole
+   invitation reads as a single stroke under the video. Ink type, since the
+   cream here would wash out. Wraps to stacked when the row runs out of width. */
+.contact-cta--compact {
+  flex-direction: row;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: clamp(0.75rem, 2vw, 1.1rem);
   margin-top: clamp(1.1rem, 3vw, 1.6rem);
+}
+
+.contact-cta--compact .contact-cta__eyebrow {
+  margin-top: 0;
   max-width: none;
   color: rgba(26, 18, 8, 0.78);
   text-shadow: none;
 }
 
 .contact-cta--compact .specular-button.auditions-cta {
-  margin-top: clamp(0.6rem, 1.6vw, 0.85rem);
+  margin-top: 0;
   padding: 11px 24px;
   font-size: clamp(0.68rem, 1.9vw, 0.78rem);
   letter-spacing: 0.16em;
